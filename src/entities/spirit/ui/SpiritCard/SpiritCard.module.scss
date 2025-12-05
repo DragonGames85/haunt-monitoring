@@ -1,0 +1,158 @@
+.card {
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid rgba(0, 195, 255, 0.3);
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #00c3ff, #0066ff);
+        opacity: 0.6;
+        transition: opacity 0.3s;
+    }
+
+    &:hover {
+        border-color: rgba(0, 195, 255, 0.6);
+        box-shadow:
+            0 0 30px rgba(0, 195, 255, 0.4),
+            inset 0 0 30px rgba(0, 195, 255, 0.05);
+        transform: translateY(-4px);
+
+        &::before {
+            opacity: 1;
+        }
+    }
+
+    &.captured {
+        border-color: rgba(100, 100, 100, 0.3);
+        opacity: 0.6;
+
+        &::before {
+            background: linear-gradient(90deg, #666, #999);
+        }
+
+        &:hover {
+            border-color: rgba(100, 100, 100, 0.5);
+            box-shadow: 0 0 20px rgba(100, 100, 100, 0.2);
+            transform: none;
+        }
+    }
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(0, 195, 255, 0.2);
+}
+
+.name {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #00c3ff;
+    text-shadow: 0 0 10px rgba(0, 195, 255, 0.5);
+    letter-spacing: 1px;
+}
+
+.threatLevel {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: 1px solid;
+    box-shadow: 0 0 10px;
+}
+
+.low {
+    color: #00ff88;
+    border-color: #00ff88;
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+    background: rgba(0, 255, 136, 0.1);
+}
+
+.medium {
+    color: #ffaa00;
+    border-color: #ffaa00;
+    box-shadow: 0 0 10px rgba(255, 170, 0, 0.5);
+    background: rgba(255, 170, 0, 0.1);
+}
+
+.high {
+    color: #ff6600;
+    border-color: #ff6600;
+    box-shadow: 0 0 10px rgba(255, 102, 0, 0.5);
+    background: rgba(255, 102, 0, 0.1);
+}
+
+.critical {
+    color: #ff0066;
+    border-color: #ff0066;
+    box-shadow: 0 0 15px rgba(255, 0, 102, 0.8);
+    background: rgba(255, 0, 102, 0.15);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        box-shadow: 0 0 15px rgba(255, 0, 102, 0.8);
+    }
+    50% {
+        box-shadow: 0 0 25px rgba(255, 0, 102, 1);
+    }
+}
+
+.body {
+    margin-bottom: 16px;
+}
+
+.info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.label {
+    color: rgba(255, 255, 255, 0.6);
+    font-weight: 500;
+}
+
+.value {
+    color: #fff;
+    font-weight: 600;
+}
+
+.status {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.activeStatus {
+    color: #00c3ff;
+    text-shadow: 0 0 8px rgba(0, 195, 255, 0.5);
+}
+
+.capturedStatus {
+    color: #888;
+}
+
+.footer {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(0, 195, 255, 0.2);
+}

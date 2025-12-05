@@ -1,0 +1,28 @@
+{
+    "tabWidth": 4,
+    "printWidth": 120,
+    "semi": true,
+    "singleQuote": true,
+    "quoteProps": "as-needed",
+    "jsxSingleQuote": false,
+    "trailingComma": "all",
+    "bracketSpacing": true,
+    "bracketSameLine": false,
+    "arrowParens": "avoid",
+    "singleAttributePerLine": false,
+    "importOrder": [
+        "^react",
+        "^next",
+        "^@tanstack",
+        "^zod",
+        "^@/shared",
+        "^@/entities",
+        "^@/features",
+        "^@/widgets",
+        "^@/app",
+        "^[./]"
+    ],
+    "importOrderSeparation": true,
+    "importOrderSortSpecifiers": true,
+    "plugins": ["@trivago/prettier-plugin-sort-imports"]
+}
